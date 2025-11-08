@@ -152,7 +152,7 @@ let draggableItem (dispatch: Msg -> unit) =
           Border.height 60.0
           Border.horizontalAlignment HorizontalAlignment.Left
           Border.margin (Thickness 20.0)
-          Border.cursor (new Input.Cursor(StandardCursorType.SizeAll))
+          //   Border.cursor (new Input.Cursor(StandardCursorType.SizeAll))
           Border.child (
               TextBlock.create
                   [ TextBlock.text "Drag me!"
@@ -166,7 +166,7 @@ let draggableItem (dispatch: Msg -> unit) =
               let data = DataObject()
               data.Set("CustomDraggedItem", "DraggableBorderItem")
 
-              DragDrop.DoDragDrop(args, data, DragDropEffects.None) |> ignore
+              DragDrop.DoDragDrop(args, data, DragDropEffects.Move) |> ignore
 
               dispatch (StartDrag position)
               args.Handled <- true)
