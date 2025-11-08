@@ -3,7 +3,6 @@
 open Avalonia
 open Avalonia.Controls.ApplicationLifetimes
 open Avalonia.Themes.Fluent
-open Avalonia.Controls
 open MainWindow
 
 type App() =

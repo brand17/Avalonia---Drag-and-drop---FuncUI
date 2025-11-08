@@ -163,6 +163,12 @@ let draggableItem (dispatch: Msg -> unit) =
           )
           Border.onPointerPressed (fun args ->
               let position = args.GetPosition(null)
+              let data = DataObject()
+              data.Set("CustomDraggedItem", "DraggableBorderItem")
+
+              DragDrop.DoDragDrop(args, data, DragDropEffects.Copy ||| DragDropEffects.Move)
+              |> ignore
+
               dispatch (StartDrag position)
               args.Handled <- true)
           Border.onPointerMoved (fun args ->
@@ -233,7 +239,7 @@ let view (model: Model) (dispatch: Msg -> unit) =
                       Canvas.children [ dragVisual model ] ] ] ]
 
 // Main window setup
-type MainWindow() =
+type MainWindow() as this =
     inherit HostWindow()
 
     do
@@ -245,4 +251,10 @@ type MainWindow() =
             Component(fun ctx ->
                 let state = ctx.useState init
                 let dispatch msg = state.Set(update msg state.Current)
+
+                this.PointerMoved.Add(fun (e: PointerEventArgs) ->
+                    let position = e.GetPosition(null)
+                    dispatch (UpdateDrag position)
+                    e.Handled <- true)
+
                 view state.Current dispatch)
