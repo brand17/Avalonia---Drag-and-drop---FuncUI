@@ -166,8 +166,7 @@ let draggableItem (dispatch: Msg -> unit) =
               let data = DataObject()
               data.Set("CustomDraggedItem", "DraggableBorderItem")
 
-              DragDrop.DoDragDrop(args, data, DragDropEffects.Copy ||| DragDropEffects.Move)
-              |> ignore
+              DragDrop.DoDragDrop(args, data, DragDropEffects.None) |> ignore
 
               dispatch (StartDrag position)
               args.Handled <- true)
@@ -256,5 +255,14 @@ type MainWindow() as this =
                     let position = e.GetPosition(null)
                     dispatch (UpdateDrag position)
                     e.Handled <- true)
+
+                DragDrop.SetAllowDrop(this, true)
+
+                this.AddHandler(
+                    DragDrop.DropEvent,
+                    fun sender e ->
+                        dispatch EndDrag
+                        e.Handled <- true
+                )
 
                 view state.Current dispatch)
